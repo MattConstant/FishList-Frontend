@@ -9,13 +9,17 @@ export default {
   "map.layers.stocking": "Ensemencement",
   "map.layers.stockingBlurb": "Épingles bleues : ensemencements des provinces activées.",
   "map.layers.presence": "Présence des espèces",
-  "map.layers.presenceBlurb": "Épingles vertes : données ARA de l’Ontario.",
+  "map.layers.presenceBlurb":
+    "Épingles vertes : présence des espèces des provinces activées.",
   "map.layers.catches": "Prises publiées",
   "map.layers.catchesBlurb": "Photos et marqueurs du fil.",
   "map.layers.catchesLogin": "Connectez-vous pour charger les prises du fil.",
+  "map.layers.campsLogin": "Connectez-vous pour enregistrer des camps.",
+  "map.layers.loginRequired": "Connectez-vous pour utiliser ceci.",
   "map.layers.bathymetry": "Courbes de profondeur",
-  "map.layers.bathymetryBlurb":
-    "Lignes bathymétriques LIO de l’Ontario (lacs levés); pas pour la navigation.",
+  "map.layers.bathymetryBlurb": "Courbes de profondeur des lacs levés; pas pour la navigation.",
+  "map.layers.bathymetryOntarioOnly":
+    "Disponible lorsque l’Ontario, le Manitoba, la C.-B. ou le Nouveau-Brunswick est activé.",
   "map.layers.bathymetryZoomNote":
     "Affichage à partir du niveau de zoom {{zoom}}. Pas toutes les données pour tous les lacs.",
   "map.layers.legend": "Légende",
@@ -26,7 +30,7 @@ export default {
   "map.layers.hintEnablePresence":
     "Activez « Présence des espèces » dans Couches (au-dessus de la carte) pour voir les marqueurs.",
   "map.layers.presenceOntarioOnly":
-    "La présence des espèces (ARA) est disponible lorsque l’Ontario est activé.",
+    "Disponible lorsqu’une province avec des relevés d’espèces est activée.",
   "map.layer.showOnMap": "Afficher sur la carte",
   "map.species.all": "Toutes",
   "map.summary.lakesMatch": "{{count}} lacs correspondent",
@@ -38,11 +42,27 @@ export default {
   "map.sections.speciesPills": "Espèces",
   "map.provinces.section": "Provinces",
   "map.provinces.info":
-    "Activez une ou plusieurs provinces pour les données d’ensemencement. Ontario : GeoHub MNRF; Yukon : programme des lacs ensemencés; Québec : listes MFFP d’ensemencement permis (réserves fauniques).",
+    "Activez une ou plusieurs provinces pour les données d’ensemencement.",
   "map.provinces.hint": "Provinces d’ensemencement",
   "map.provinces.ontario": "Ontario",
+  "map.provinces.manitoba": "Manitoba",
+  "map.provinces.saskatchewan": "Saskatchewan",
+  "map.provinces.alberta": "Alberta",
+  "map.provinces.bc": "C.-B.",
   "map.provinces.yukon": "Yukon",
   "map.provinces.quebec": "Québec",
+  "map.provinces.newBrunswick": "Nouveau-Brunswick",
+  "map.provinces.novaScotia": "Nouvelle-Écosse",
+  "map.provinces.pei": "Î.-P.-É.",
+  "map.scope.viewing": "Affichage",
+  "map.scope.everyone": "Tout le monde",
+  "map.scope.friends": "Amis + moi",
+  "map.scope.mine": "Mes publications",
+  "map.log.placing": "Cliquez sur la carte…",
+  "map.log.button": "Ajouter",
+  "map.log.catch": "Ajouter une prise",
+  "map.log.camp": "Ajouter un camp",
+  "map.log.cancel": "Annuler",
   "map.provinces.keepOne": "Gardez au moins une province activée",
   "map.provinces.yukonNote":
     "Les épingles du Yukon proviennent du programme des lacs ensemencés (pas un flux GeoHub en direct).",
@@ -139,7 +159,7 @@ export default {
     "Ensemencement provincial, presence des especes et vos sorties. Voici un guide rapide la premiere fois que vous ouvrez la carte.",
   "map.onboarding.stockingTitle": "Poisson bleu = ensemencement",
   "map.onboarding.stockingBody":
-    "Les epingles bleues montrent l'ensemencement : ou des poissons ont ete mis a l'eau, l'espece et les annees recentes. Activez Ontario et/ou Yukon dans Filtres, et « Ensemencement » dans Couches si vous ne les voyez pas.",
+    "Les epingles bleues montrent l'ensemencement : ou des poissons ont ete mis a l'eau, l'espece et les annees recentes. Utilisez les boutons Ontario / Yukon / Quebec et activez « Ensemencement » dans Couches si vous ne les voyez pas.",
   "map.onboarding.presenceTitle": "Poisson vert = presence relevee",
   "map.onboarding.presenceBody":
     "Les epingles vertes sont des releves de presence de l'Ontario (ARA). Zoomez pour les voir; elles se chargent pour la zone affichee. La presence n'est pas un ensemencement. Activez l'Ontario pour utiliser cette couche.",

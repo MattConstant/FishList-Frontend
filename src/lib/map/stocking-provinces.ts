@@ -1,10 +1,6 @@
-/**
- * Provinces with stocking data on the map (multi-select).
- * Ontario = live GeoHub ArcGIS; Yukon = curated stocked-lakes program;
- * Quebec = MFFP wildlife-reserve “stocking permitted” lists (coords from PDFs).
- */
+/** Provinces the map can turn on. Some have stocking, some only species. */
 
-export const STOCKING_PROVINCES = ["ON", "YT", "QC"] as const;
+export const STOCKING_PROVINCES = ["ON", "MB", "SK", "AB", "BC", "QC", "NB", "NS", "PE", "YT"] as const;
 
 export type StockingProvince = (typeof STOCKING_PROVINCES)[number];
 
@@ -29,6 +25,38 @@ export const PROVINCE_MAP_FRAMES: Record<StockingProvince, ProvinceMapFrame> = {
     ],
     maxZoom: 7,
   },
+  MB: {
+    center: [54.5, -97],
+    bounds: [
+      [49.0, -102.1],
+      [60.0, -88.9],
+    ],
+    maxZoom: 7,
+  },
+  SK: {
+    center: [54.5, -106],
+    bounds: [
+      [49.0, -110.0],
+      [60.0, -101.3],
+    ],
+    maxZoom: 6,
+  },
+  AB: {
+    center: [54.5, -115],
+    bounds: [
+      [49.0, -120.0],
+      [60.0, -110.0],
+    ],
+    maxZoom: 7,
+  },
+  BC: {
+    center: [54.0, -126.5],
+    bounds: [
+      [48.2, -139.0],
+      [60.0, -114.0],
+    ],
+    maxZoom: 6,
+  },
   YT: {
     center: [62.5, -135],
     bounds: [
@@ -44,6 +72,30 @@ export const PROVINCE_MAP_FRAMES: Record<StockingProvince, ProvinceMapFrame> = {
       [50.5, -64.0],
     ],
     maxZoom: 7,
+  },
+  NB: {
+    center: [46.5, -66.4],
+    bounds: [
+      [44.5, -69.1],
+      [48.1, -63.7],
+    ],
+    maxZoom: 7,
+  },
+  NS: {
+    center: [45.0, -63.0],
+    bounds: [
+      [43.4, -66.4],
+      [47.1, -59.6],
+    ],
+    maxZoom: 7,
+  },
+  PE: {
+    center: [46.4, -63.2],
+    bounds: [
+      [45.9, -64.5],
+      [47.1, -61.9],
+    ],
+    maxZoom: 8,
   },
 };
 
@@ -101,8 +153,23 @@ export function provincesMapFrame(
     maxLng = Math.max(maxLng, neLng);
   }
 
-  const maxZoom =
-    provinces.has("YT") && (provinces.has("ON") || provinces.has("QC")) ? 4 : 5;
+  const west =
+    provinces.has("YT") || provinces.has("BC") || provinces.has("AB");
+  const east =
+    provinces.has("ON") ||
+    provinces.has("QC") ||
+    provinces.has("MB") ||
+    provinces.has("NB") ||
+    provinces.has("NS") ||
+    provinces.has("PE");
+  const skWithCoast =
+    provinces.has("SK") &&
+    (provinces.has("YT") ||
+      provinces.has("BC") ||
+      provinces.has("NB") ||
+      provinces.has("NS") ||
+      provinces.has("PE"));
+  const maxZoom = (west && east) || skWithCoast ? 4 : 5;
 
   return {
     center: [(minLat + maxLat) / 2, (minLng + maxLng) / 2],

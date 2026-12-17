@@ -218,6 +218,50 @@ export function HomeLandingContent({ labels }: Props) {
         </div>
       </section>
 
+      {/* ── Social proof: real catch photos, scrapbook style ── */}
+      <section className="home-landing__section">
+        <LandingReveal>
+          <SectionHeader
+            title={label(labels, "home.landing.catches.titleLead")}
+            titleAccent={label(labels, "home.landing.catches.titleAccent")}
+            lede={label(labels, "home.landing.catches.lede")}
+          />
+        </LandingReveal>
+        <div className="home-landing__catch-grid">
+          {HOME_PREVIEW_SLIDES.map((slide, i) => (
+            <LandingReveal key={slide.imageSrc} delay={(i % 3) * 90}>
+              <figure className="home-landing__polaroid">
+                <div className="home-landing__polaroid-photo">
+                  <Image
+                    src={slide.imageSrc}
+                    alt={`${slide.species}, ${slide.location}`}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 360px"
+                  />
+                </div>
+                <figcaption className="home-landing__polaroid-caption">
+                  <span className="home-landing__polaroid-species">{slide.species}</span>
+                  <span className="home-landing__polaroid-meta">
+                    @{slide.username} · {slide.location}
+                  </span>
+                  <span className="home-landing__polaroid-engage" aria-hidden>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 21s-7.5-4.9-9.7-9.1C.6 8.6 2.6 5 6.2 5c2.1 0 3.6 1.1 4.5 2.6h2.6C14.2 6.1 15.7 5 17.8 5c3.6 0 5.6 3.6 3.9 6.9C19.5 16.1 12 21 12 21Z" />
+                    </svg>
+                    {slide.likes}
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z" />
+                    </svg>
+                    {slide.comments}
+                  </span>
+                </figcaption>
+              </figure>
+            </LandingReveal>
+          ))}
+        </div>
+      </section>
+
       {/* ── Problem: talk about the reader's Saturday, not the product ── */}
       <section className="home-landing__section">
         <LandingReveal>
@@ -305,50 +349,6 @@ export function HomeLandingContent({ labels }: Props) {
                 <h3>{step.title}</h3>
                 <p>{step.body}</p>
               </div>
-            </LandingReveal>
-          ))}
-        </div>
-      </section>
-
-      {/* ── Social proof: real catch photos, scrapbook style ── */}
-      <section className="home-landing__section">
-        <LandingReveal>
-          <SectionHeader
-            title={label(labels, "home.landing.catches.titleLead")}
-            titleAccent={label(labels, "home.landing.catches.titleAccent")}
-            lede={label(labels, "home.landing.catches.lede")}
-          />
-        </LandingReveal>
-        <div className="home-landing__catch-grid">
-          {HOME_PREVIEW_SLIDES.map((slide, i) => (
-            <LandingReveal key={slide.imageSrc} delay={(i % 3) * 90}>
-              <figure className="home-landing__polaroid">
-                <div className="home-landing__polaroid-photo">
-                  <Image
-                    src={slide.imageSrc}
-                    alt={`${slide.species}, ${slide.location}`}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 360px"
-                  />
-                </div>
-                <figcaption className="home-landing__polaroid-caption">
-                  <span className="home-landing__polaroid-species">{slide.species}</span>
-                  <span className="home-landing__polaroid-meta">
-                    @{slide.username} · {slide.location}
-                  </span>
-                  <span className="home-landing__polaroid-engage" aria-hidden>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M12 21s-7.5-4.9-9.7-9.1C.6 8.6 2.6 5 6.2 5c2.1 0 3.6 1.1 4.5 2.6h2.6C14.2 6.1 15.7 5 17.8 5c3.6 0 5.6 3.6 3.9 6.9C19.5 16.1 12 21 12 21Z" />
-                    </svg>
-                    {slide.likes}
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z" />
-                    </svg>
-                    {slide.comments}
-                  </span>
-                </figcaption>
-              </figure>
             </LandingReveal>
           ))}
         </div>

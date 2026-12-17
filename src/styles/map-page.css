@@ -37,6 +37,10 @@ html.fishlist-map-route main {
   @apply inline-flex rounded-xl border border-zinc-200/90 bg-zinc-100/70 p-0.5 shadow-sm dark:border-zinc-600/80 dark:bg-zinc-800/90;
 }
 
+.map-page__provinces {
+  @apply inline-flex max-w-full flex-wrap rounded-xl border border-zinc-200/90 bg-zinc-100/70 p-0.5 shadow-sm dark:border-zinc-600/80 dark:bg-zinc-800/90;
+}
+
 .map-page__segment-btn {
   @apply rounded-lg px-3 py-1.5 text-xs font-semibold transition;
   @apply text-zinc-600 hover:bg-white/90 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100;
@@ -54,6 +58,14 @@ html.fishlist-map-route main {
 
 .map-page__log-catch--placing {
   @apply bg-amber-500 text-white hover:bg-amber-500;
+}
+
+.map-page__log-menu {
+  @apply absolute right-0 z-[2000] mt-2 w-44 overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-lg dark:border-zinc-700 dark:bg-zinc-900;
+}
+
+.map-page__log-menu-item {
+  @apply flex w-full items-center gap-2 px-3 py-2 text-sm text-zinc-800 hover:bg-zinc-50 dark:text-zinc-100 dark:hover:bg-zinc-800;
 }
 
 /* Pulse to draw the eye after arriving from "Post a catch" on the home page. */
@@ -422,6 +434,24 @@ html.fishlist-map-route main {
 
 .map-page__layers-row {
   @apply flex cursor-pointer items-start gap-2 rounded-lg px-0.5 py-0.5 transition hover:bg-zinc-50/80 dark:hover:bg-zinc-800/50;
+}
+
+.map-page__layers-row-wrap {
+  @apply relative;
+}
+
+.map-page__layers-row-wrap--locked .map-page__layers-row {
+  @apply cursor-not-allowed;
+}
+
+.map-page__layers-login-tip {
+  @apply pointer-events-none absolute bottom-full left-1/2 z-[1300] mb-1.5 w-max max-w-[14rem] -translate-x-1/2 rounded-md border border-zinc-200 bg-zinc-900 px-2.5 py-1.5 text-center text-[0.7rem] font-medium leading-snug text-white opacity-0 shadow-lg transition;
+  @apply translate-y-1 dark:border-zinc-600;
+}
+
+.map-page__layers-row-wrap--locked:hover .map-page__layers-login-tip,
+.map-page__layers-row-wrap--locked:focus-within .map-page__layers-login-tip {
+  @apply translate-y-0 opacity-100;
 }
 
 .map-page__layers-check {

@@ -15,6 +15,20 @@ import {
   LIO_BATHYMETRY_FEATURE_LAYER_URL,
   LIO_BATHYMETRY_MIN_ZOOM,
 } from "@/lib/map/lio-bathymetry";
+import {
+  MB_BATHYMETRY_MIN_ZOOM,
+  MB_BATHYMETRY_VECTOR_TILE_URL,
+} from "@/lib/map/manitoba-bathymetry";
+import {
+  BC_BATHYMETRY_LAYER_ID,
+  BC_BATHYMETRY_MAPSERVER_URL,
+  BC_BATHYMETRY_MIN_ZOOM,
+} from "@/lib/map/bc-bathymetry";
+import {
+  NB_BATHYMETRY_LAYER_ID,
+  NB_BATHYMETRY_MAPSERVER_URL,
+  NB_BATHYMETRY_MIN_ZOOM,
+} from "@/lib/map/nb-bathymetry";
 import type { FavoriteSpot } from "@/lib/map/map-favorites";
 import type { CampSpotResponse } from "@/lib/api";
 import type { PublicCatchRegion } from "@/lib/map/public-catch-regions";
@@ -69,6 +83,13 @@ function bathyLabelLatLng(f: BathyContourFeature): L.LatLng | null {
     if (!best?.length) return null;
     const mid = Math.floor(best.length / 2);
     return L.latLng(best[mid][1], best[mid][0]);
+  }
+
+  if (g.type === "Polygon" && Array.isArray(coords)) {
+    const ring = coords[0] as [number, number][] | undefined;
+    if (!ring?.length) return null;
+    const mid = Math.floor(ring.length / 2);
+    return L.latLng(ring[mid][1], ring[mid][0]);
   }
 
   return null;
@@ -380,8 +401,12 @@ type StockingMapProps = {
   satelliteImagery?: boolean;
   /** User-searched waterbody pin (independent from stocking layers). */
   searchPin?: { lat: number; lng: number; label?: string } | null;
-  /** Ontario LIO bathymetry contours (ArcGIS dynamic layer); appears when zoomed in. */
+  /** Depth contours; appears when zoomed in. */
   bathymetryEnabled?: boolean;
+  bathymetryOntario?: boolean;
+  bathymetryManitoba?: boolean;
+  bathymetryBc?: boolean;
+  bathymetryNewBrunswick?: boolean;
   /** Locally saved favorite spots (heart on map at rounded coords). */
   favoriteSpots?: FavoriteSpot[];
   /** Heart marker clicked - open the same detail flow as a lake/forecast tap at this spot. */
@@ -429,6 +454,10 @@ export default function StockingMap({
   satelliteImagery = false,
   searchPin = null,
   bathymetryEnabled = false,
+  bathymetryOntario = false,
+  bathymetryManitoba = false,
+  bathymetryBc = false,
+  bathymetryNewBrunswick = false,
   favoriteSpots = [],
   onFavoriteSpotClick,
   campSpots = [],
@@ -592,61 +621,116 @@ export default function StockingMap({
       return;
     }
 
+    const showOntario = bathymetryOntario;
+    const showManitoba = bathymetryManitoba;
+    const showBc = bathymetryBc;
+    const showNb = bathymetryNewBrunswick;
     let cancelled = false;
 
-    void import("esri-leaflet").then((esri) => {
+    void (async () => {
+      const esri = await import("esri-leaflet");
       if (cancelled || !mapRef.current) return;
 
+      const parts: L.Layer[] = [];
       const labelById = new Map<string | number, L.Marker>();
       const labelsLayer = L.layerGroup();
 
-      const featureLayer = esri.featureLayer({
-        url: LIO_BATHYMETRY_FEATURE_LAYER_URL,
-        fields: ["OBJECTID", "DEPTH"],
-        style() {
-          return { color: "#ffaa00", weight: 1, opacity: 0.85 };
-        },
-      });
-
-      featureLayer.on("createfeature", (e: L.LeafletEvent) => {
-        if (cancelled) return;
-        const f = (e as unknown as { feature: BathyContourFeature }).feature;
-        const key = bathyFeatureKey(f);
-        const pos = bathyLabelLatLng(f);
-        const text = bathyDepthLabelText(f.properties?.DEPTH);
-        if (key == null || pos == null || text == null) return;
-        if (labelById.has(key)) return;
-
-        const marker = L.marker(pos, {
-          icon: bathyDepthDivIcon(text),
-          interactive: false,
-          zIndexOffset: 800,
+      function attachContours(
+        url: string,
+        fields: string[],
+        depthProp: "DEPTH" | "CONTOUR_DEPTH_M",
+      ) {
+        const featureLayer = esri.featureLayer({
+          url,
+          fields,
+          style() {
+            return { color: "#ffaa00", weight: 1, opacity: 0.85, fill: false };
+          },
         });
-        marker.addTo(labelsLayer);
-        labelById.set(key, marker);
-      });
 
-      featureLayer.on("removefeature", (e: L.LeafletEvent) => {
-        const f = (e as unknown as { feature: BathyContourFeature }).feature;
-        const key = bathyFeatureKey(f);
-        if (key == null) return;
-        const marker = labelById.get(key);
-        if (marker) {
-          labelsLayer.removeLayer(marker);
-          labelById.delete(key);
-        }
-      });
+        featureLayer.on("createfeature", (e: L.LeafletEvent) => {
+          if (cancelled) return;
+          const f = (e as unknown as { feature: BathyContourFeature }).feature;
+          const key = `${url}:${bathyFeatureKey(f)}`;
+          const pos = bathyLabelLatLng(f);
+          const text = bathyDepthLabelText(f.properties?.[depthProp]);
+          if (pos == null || text == null) return;
+          if (labelById.has(key)) return;
 
-      const group = L.layerGroup([featureLayer, labelsLayer]);
-      if (cancelled || !mapRef.current) return;
+          const marker = L.marker(pos, {
+            icon: bathyDepthDivIcon(text),
+            interactive: false,
+            zIndexOffset: 800,
+          });
+          marker.addTo(labelsLayer);
+          labelById.set(key, marker);
+        });
 
+        featureLayer.on("removefeature", (e: L.LeafletEvent) => {
+          const f = (e as unknown as { feature: BathyContourFeature }).feature;
+          const key = `${url}:${bathyFeatureKey(f)}`;
+          const marker = labelById.get(key);
+          if (marker) {
+            labelsLayer.removeLayer(marker);
+            labelById.delete(key);
+          }
+        });
+
+        parts.push(featureLayer);
+      }
+
+      if (showOntario) {
+        attachContours(LIO_BATHYMETRY_FEATURE_LAYER_URL, ["OBJECTID", "DEPTH"], "DEPTH");
+        parts.push(labelsLayer);
+      }
+      if (showBc) {
+        const bcLayer = esri.dynamicMapLayer({
+          url: BC_BATHYMETRY_MAPSERVER_URL,
+          layers: [BC_BATHYMETRY_LAYER_ID],
+          opacity: 0.9,
+          f: "image",
+        });
+        parts.push(bcLayer);
+      }
+      if (showNb) {
+        const nbLayer = esri.dynamicMapLayer({
+          url: NB_BATHYMETRY_MAPSERVER_URL,
+          layers: [NB_BATHYMETRY_LAYER_ID],
+          opacity: 0.9,
+          f: "image",
+        });
+        parts.push(nbLayer);
+      }
+
+      if (showManitoba) {
+        await import("maplibre-gl/dist/maplibre-gl.css");
+        const maplibre = await import("maplibre-gl");
+        maplibre.setWorkerUrl("/maplibre-gl-worker.mjs");
+        const vector = await import("esri-leaflet-vector");
+        if (cancelled || !mapRef.current) return;
+        const mbLayer = vector.vectorTileLayer(MB_BATHYMETRY_VECTOR_TILE_URL, {
+          minZoom: MB_BATHYMETRY_MIN_ZOOM,
+        });
+        parts.push(mbLayer as unknown as L.Layer);
+      }
+
+      if (cancelled || !mapRef.current || parts.length === 0) return;
+
+      const group = L.layerGroup(parts);
       bathyLayerRef.current = group;
+
+      const minZoom = Math.min(
+        showOntario ? LIO_BATHYMETRY_MIN_ZOOM : 99,
+        showManitoba ? MB_BATHYMETRY_MIN_ZOOM : 99,
+        showBc ? BC_BATHYMETRY_MIN_ZOOM : 99,
+        showNb ? NB_BATHYMETRY_MIN_ZOOM : 99,
+      );
 
       const syncZoom = () => {
         const m = mapRef.current;
         const lyr = bathyLayerRef.current;
         if (!m || !lyr) return;
-        if (m.getZoom() >= LIO_BATHYMETRY_MIN_ZOOM) {
+        if (m.getZoom() >= minZoom) {
           if (!m.hasLayer(lyr)) lyr.addTo(m);
         } else if (m.hasLayer(lyr)) {
           m.removeLayer(lyr);
@@ -657,14 +741,14 @@ export default function StockingMap({
       map.on("zoomend", syncZoom);
       map.on("zoom", syncZoom);
       syncZoom();
-    });
+    })();
 
     return () => {
       cancelled = true;
       clearBathyZoomHandlers();
       detachBathymetry();
     };
-  }, [bathymetryEnabled]);
+  }, [bathymetryEnabled, bathymetryOntario, bathymetryManitoba, bathymetryBc, bathymetryNewBrunswick]);
 
   useEffect(() => {
     const map = mapRef.current;

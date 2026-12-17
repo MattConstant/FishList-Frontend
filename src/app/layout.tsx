@@ -33,7 +33,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: resolveSiteUrl(),
   title: "FishList",
-  description: "Track and explore fishing spots",
+  description: "Track and explore fishing spots across Canada",
   manifest: "/site.webmanifest",
   /**
    * Explicit favicon/app icon entries help Google and social crawlers.
@@ -48,14 +48,14 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "FishList",
-    description: "Track and explore fishing spots",
+    description: "Track and explore fishing spots across Canada",
     type: "website",
     images: [{ url: "/fishlist-logo.png", alt: "FishList" }],
   },
   twitter: {
     card: "summary",
     title: "FishList",
-    description: "Track and explore fishing spots",
+    description: "Track and explore fishing spots across Canada",
     images: ["/fishlist-logo.png"],
   },
   appleWebApp: {

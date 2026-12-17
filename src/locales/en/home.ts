@@ -106,7 +106,7 @@ export default {
   "home.landing.heroTitleLead": "Stop guessing",
   "home.landing.heroTitleAccent": "where the fish are.",
   "home.landing.heroSub":
-    "FishList puts all of Ontario's MNRF data on one free map. See what was stocked near you and when, pick the right lake, and log the catch when you land it.",
+    "FishList puts Canadian stocking data on one free map. See what was stocked near you and when, pick the right lake, and log the catch when you land it.",
   "home.landing.heroCta": "Open the Free Map",
   "home.landing.heroHint":
     "Works in your browser right now. No signup, no credit card, nothing to install.",
@@ -124,21 +124,21 @@ export default {
   "home.landing.problem.pivot":
     "The stocking data was public all along. It was just scattered across government sites and painful to use. FishList puts it on one map and gives it away for free.",
 
-  "home.landing.map.titleLead": "Every stocked lake in Ontario,",
+  "home.landing.map.titleLead": "Stocked lakes across Canada,",
   "home.landing.map.titleAccent": "on one screen.",
   "home.landing.map.point1":
-    "MNRF stocking events with species and year, straight from provincial data.",
+    "Stocking events with species and year, straight from provincial data.",
   "home.landing.map.point2":
     "Filter by species or district, search any lake by name, save your favourites.",
   "home.landing.map.point3":
     "Check the forecast for the lake you're eyeing before you commit to the drive.",
   "home.landing.map.cta": "See the stocked lakes map",
-  "home.landing.map.imageAlt": "FishList map showing stocked lakes across Ontario",
+  "home.landing.map.imageAlt": "FishList map showing stocked lakes across Canada",
 
   "home.landing.steps.title": "From the couch to the lake in three steps.",
   "home.landing.steps.s1Title": "Open the map",
   "home.landing.steps.s1Body":
-    "No account needed. Every stocked lake in Ontario is right there.",
+    "No account needed. Stocked lakes across Canada are right there.",
   "home.landing.steps.s2Title": "Pick your water",
   "home.landing.steps.s2Body":
     "Filter by the species you're after and see what was stocked near you.",
@@ -152,23 +152,23 @@ export default {
     "The kind of posts that end up in the feed once people find their lake on the map.",
 
   "home.landing.quote1":
-    "Finally one Canada-first app for MNRF stocking and my catch photos. The Ontario map alone saved me hours of guessing which lake to hit.",
+    "Finally one Canada-wide app for stocking data and my catch photos. The map alone saved me hours of guessing which lake to hit.",
   "home.landing.quote1By": "Jordan P.",
-  "home.landing.quote1Role": "Ontario multi-species angler",
+  "home.landing.quote1Role": "Canadian multi-species angler",
   "home.landing.quote2":
-    "Comment threads on catches feel natural: my Ottawa-area crew actually posts because it's quick from the Ontario map.",
+    "Comment threads on catches feel natural: my Ottawa-area crew actually posts because it's quick from the map.",
   "home.landing.quote2By": "Alex R.",
-  "home.landing.quote2Role": "Kayak angler, eastern Ontario",
+  "home.landing.quote2Role": "Kayak angler, eastern Canada",
   "home.landing.quote3":
-    "Privacy controls are clear. I share public trophies from Georgian Bay but keep northern Ontario camp spots for friends only.",
+    "Privacy controls are clear. I share public trophies from Georgian Bay but keep northern camp spots for friends only.",
   "home.landing.quote3By": "Samira L.",
-  "home.landing.quote3Role": "Ontario backcountry camper",
+  "home.landing.quote3Role": "Canadian backcountry camper",
   "home.landing.testimonials.titleLead": "Don't take our word",
   "home.landing.testimonials.titleAccent": "for it.",
 
   "home.landing.free.title": "Free means free.",
   "home.landing.free.body":
-    "No trial that runs out. No pro tier hiding the good layers. No credit card field on the last step. FishList is built by anglers in Ontario and the whole thing costs nothing to use.",
+    "No trial that runs out. No pro tier hiding the good layers. No credit card field on the last step. FishList is built by anglers in Canada and the whole thing costs nothing to use.",
   "home.landing.free.cta": "Open the map and see for yourself",
 
   "home.landing.cta.title": "The fish are already out there.",

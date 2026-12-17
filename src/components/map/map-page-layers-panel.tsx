@@ -44,8 +44,12 @@ type Props = {
   setShowStocking: (v: boolean | ((p: boolean) => boolean)) => void;
   showAra: boolean;
   setShowAra: (v: boolean | ((p: boolean) => boolean)) => void;
-  /** Presence + bathymetry are Ontario-only. */
+  /** Unused for presence/bathymetry gating; kept for callers that still pass it. */
   ontarioEnabled?: boolean;
+  /** Species presence for Ontario, Quebec, and/or Manitoba. */
+  presenceEnabled?: boolean;
+  /** Depth contours for Ontario and/or Manitoba. */
+  bathymetryAvailable?: boolean;
   showCatches: boolean;
   setShowCatches: (v: boolean | ((p: boolean) => boolean)) => void;
   showCamps: boolean;
@@ -71,6 +75,8 @@ export function MapPageLayersPanel({
   showAra,
   setShowAra,
   ontarioEnabled = true,
+  presenceEnabled = ontarioEnabled,
+  bathymetryAvailable = ontarioEnabled,
   showCatches,
   setShowCatches,
   showCamps,
@@ -148,76 +154,119 @@ export function MapPageLayersPanel({
               id="map-layer-presence"
               type="checkbox"
               className="map-page__layers-check"
-              checked={showAra && ontarioEnabled}
-              disabled={!ontarioEnabled}
+              checked={showAra && presenceEnabled}
+              disabled={!presenceEnabled}
               onChange={(e) => trackedToggle("presence", setShowAra)(e.target.checked)}
-              title={ontarioEnabled ? undefined : t("map.layers.presenceOntarioOnly")}
+              title={presenceEnabled ? undefined : t("map.layers.presenceOntarioOnly")}
             />
             <LayerGlyph kind="presence" />
             <span className="map-page__layers-text">
               <span className="map-page__layers-name">{t("map.layers.presence")}</span>
               <span className="map-page__layers-blurb">
-                {ontarioEnabled
+                {presenceEnabled
                   ? t("map.layers.presenceBlurb")
                   : t("map.layers.presenceOntarioOnly")}
               </span>
             </span>
           </label>
-          <label className="map-page__layers-row" htmlFor="map-layer-catches">
-            <input
-              id="map-layer-catches"
-              type="checkbox"
-              className="map-page__layers-check"
-              checked={showCatches}
-              onChange={(e) => trackedToggle("catches", setShowCatches)(e.target.checked)}
-              disabled={hydrated ? !userPresent : undefined}
-            />
-            <LayerGlyph kind="catch" />
-            <span className="map-page__layers-text">
-              <span className="map-page__layers-name">{t("map.layers.catches")}</span>
-              <span className="map-page__layers-blurb">
-                {hydrated && !userPresent
-                  ? t("map.layers.catchesLogin")
-                  : t("map.layers.catchesBlurb")}
+          <div
+            className={[
+              "map-page__layers-row-wrap",
+              hydrated && !userPresent ? "map-page__layers-row-wrap--locked" : "",
+            ]
+              .filter(Boolean)
+              .join(" ")}
+          >
+            <label
+              className="map-page__layers-row"
+              htmlFor="map-layer-catches"
+              title={hydrated && !userPresent ? t("map.layers.loginRequired") : undefined}
+            >
+              <input
+                id="map-layer-catches"
+                type="checkbox"
+                className="map-page__layers-check"
+                checked={showCatches}
+                onChange={(e) => trackedToggle("catches", setShowCatches)(e.target.checked)}
+                disabled={hydrated ? !userPresent : undefined}
+              />
+              <LayerGlyph kind="catch" />
+              <span className="map-page__layers-text">
+                <span className="map-page__layers-name">{t("map.layers.catches")}</span>
+                <span className="map-page__layers-blurb">
+                  {hydrated && !userPresent
+                    ? t("map.layers.catchesLogin")
+                    : t("map.layers.catchesBlurb")}
+                </span>
               </span>
-            </span>
-          </label>
-          <label className="map-page__layers-row" htmlFor="map-layer-camps">
-            <input
-              id="map-layer-camps"
-              type="checkbox"
-              className="map-page__layers-check"
-              checked={showCamps}
-              onChange={(e) => trackedToggle("camps", setShowCamps)(e.target.checked)}
-              disabled={hydrated ? !userPresent : undefined}
-            />
-            <LayerGlyph kind="camp" />
-            <span className="map-page__layers-text">
-              <span className="map-page__layers-name">Camps</span>
-              <span className="map-page__layers-blurb">
-                {hydrated && !userPresent
-                  ? "Log in to save camp spots"
-                  : "Camping pins (public/friends/private)"}
+            </label>
+            {hydrated && !userPresent ? (
+              <span className="map-page__layers-login-tip" role="tooltip">
+                {t("map.layers.loginRequired")}
               </span>
-            </span>
-          </label>
+            ) : null}
+          </div>
+          <div
+            className={[
+              "map-page__layers-row-wrap",
+              hydrated && !userPresent ? "map-page__layers-row-wrap--locked" : "",
+            ]
+              .filter(Boolean)
+              .join(" ")}
+          >
+            <label
+              className="map-page__layers-row"
+              htmlFor="map-layer-camps"
+              title={hydrated && !userPresent ? t("map.layers.loginRequired") : undefined}
+            >
+              <input
+                id="map-layer-camps"
+                type="checkbox"
+                className="map-page__layers-check"
+                checked={showCamps}
+                onChange={(e) => trackedToggle("camps", setShowCamps)(e.target.checked)}
+                disabled={hydrated ? !userPresent : undefined}
+              />
+              <LayerGlyph kind="camp" />
+              <span className="map-page__layers-text">
+                <span className="map-page__layers-name">Camps</span>
+                <span className="map-page__layers-blurb">
+                  {hydrated && !userPresent
+                    ? t("map.layers.campsLogin")
+                    : "Camping pins (public/friends/private)"}
+                </span>
+              </span>
+            </label>
+            {hydrated && !userPresent ? (
+              <span className="map-page__layers-login-tip" role="tooltip">
+                {t("map.layers.loginRequired")}
+              </span>
+            ) : null}
+          </div>
           <div>
             <label className="map-page__layers-row" htmlFor="map-layer-bathy">
               <input
                 id="map-layer-bathy"
                 type="checkbox"
                 className="map-page__layers-check"
-                checked={showBathymetry && ontarioEnabled}
-                disabled={!ontarioEnabled}
+                checked={showBathymetry && bathymetryAvailable}
+                disabled={!bathymetryAvailable}
                 onChange={(e) => trackedToggle("bathymetry", setShowBathymetry)(e.target.checked)}
+                title={
+                  bathymetryAvailable ? undefined : t("map.layers.bathymetryOntarioOnly")
+                }
               />
               <LayerGlyph kind="depth" />
               <span className="map-page__layers-text">
                 <span className="map-page__layers-name">{t("map.layers.bathymetry")}</span>
-                <span className="map-page__layers-blurb">{t("map.layers.bathymetryBlurb")}</span>
+                <span className="map-page__layers-blurb">
+                  {bathymetryAvailable
+                    ? t("map.layers.bathymetryBlurb")
+                    : t("map.layers.bathymetryOntarioOnly")}
+                </span>
               </span>
             </label>
-            {showBathymetry && ontarioEnabled ? (
+            {showBathymetry && bathymetryAvailable ? (
               <p className="map-page__layers-note">
                 {t("map.layers.bathymetryZoomNote", { zoom: LIO_BATHYMETRY_MIN_ZOOM })}
               </p>

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { FISH_VIEW_MAX_SPAN_DEG } from "@/app/api/geohub/fish-view";
 import { ARA_FILTER_SUMMARY_NAMES, type AraSpeciesFilter } from "@/lib/map/ara-fish";
 
 export const runtime = "nodejs";
@@ -13,8 +14,6 @@ const ARA_LAYER =
 
 const PAGE = 2000;
 const MAX_TOTAL = 5000;
-/** Reject very wide views to avoid biasing a random 2k page of data. */
-const MAX_SPAN_DEG = 2.25;
 
 /** Esri JSON: each polygon is an array of linear rings; each ring is a list of [lng, lat] pairs. */
 type EsriPolygon = { rings: number[][][] };
@@ -77,9 +76,9 @@ export async function GET(req: NextRequest) {
 
   const latSpan = north - south;
   const lngSpan = east - west;
-  if (Math.max(latSpan, lngSpan) > MAX_SPAN_DEG) {
+  if (Math.max(latSpan, lngSpan) > FISH_VIEW_MAX_SPAN_DEG) {
     return NextResponse.json(
-      { features: [], tooWide: true, maxSpanDeg: MAX_SPAN_DEG },
+      { features: [], tooWide: true, maxSpanDeg: FISH_VIEW_MAX_SPAN_DEG },
       { status: 200 },
     );
   }
@@ -170,7 +169,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({
       features: all,
       tooWide: false,
-      maxSpanDeg: MAX_SPAN_DEG,
+      maxSpanDeg: FISH_VIEW_MAX_SPAN_DEG,
     });
   } catch {
     return NextResponse.json(

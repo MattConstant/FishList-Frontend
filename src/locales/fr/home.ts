@@ -110,7 +110,7 @@ export default {
   "home.landing.heroTitleLead": "Arretez de deviner",
   "home.landing.heroTitleAccent": "ou ca mord.",
   "home.landing.heroSub":
-    "FishList reunit les donnees d'ensemencement MNRF de l'Ontario sur une seule carte gratuite. Voyez ce qui a ete ensemence pres de chez vous et quand, choisissez le bon lac et enregistrez la prise quand elle mord.",
+    "FishList reunit les donnees d'ensemencement canadiennes sur une seule carte gratuite. Voyez ce qui a ete ensemence pres de chez vous et quand, choisissez le bon lac et enregistrez la prise quand elle mord.",
   "home.landing.heroCta": "Ouvrir la carte gratuite",
   "home.landing.heroHint":
     "Fonctionne dans votre navigateur, tout de suite. Pas d'inscription, pas de carte de credit, rien a installer.",
@@ -128,21 +128,21 @@ export default {
   "home.landing.problem.pivot":
     "Les donnees d'ensemencement ont toujours ete publiques. Elles etaient juste eparpillees sur des sites gouvernementaux et penibles a consulter. FishList les met sur une carte et les offre gratuitement.",
 
-  "home.landing.map.titleLead": "Tous les lacs ensemences de l'Ontario,",
+  "home.landing.map.titleLead": "Les lacs ensemences du Canada,",
   "home.landing.map.titleAccent": "sur un seul ecran.",
   "home.landing.map.point1":
-    "Les ensemencements MNRF avec espece et annee, directement des donnees provinciales.",
+    "Les ensemencements avec espece et annee, directement des donnees provinciales.",
   "home.landing.map.point2":
     "Filtrez par espece ou district, cherchez un lac par son nom, gardez vos favoris.",
   "home.landing.map.point3":
     "Verifiez la meteo du lac qui vous tente avant de prendre la route.",
   "home.landing.map.cta": "Voir la carte des lacs ensemences",
-  "home.landing.map.imageAlt": "Carte FishList montrant les lacs ensemences en Ontario",
+  "home.landing.map.imageAlt": "Carte FishList montrant les lacs ensemences au Canada",
 
   "home.landing.steps.title": "Du salon au lac en trois etapes.",
   "home.landing.steps.s1Title": "Ouvrez la carte",
   "home.landing.steps.s1Body":
-    "Aucun compte requis. Tous les lacs ensemences de l'Ontario sont la.",
+    "Aucun compte requis. Les lacs ensemences du Canada sont la.",
   "home.landing.steps.s2Title": "Choisissez votre plan d'eau",
   "home.landing.steps.s2Body":
     "Filtrez par espece recherchee et voyez ce qui a ete ensemence pres de chez vous.",
@@ -157,7 +157,7 @@ export default {
 
   "home.landing.free.title": "Gratuit veut dire gratuit.",
   "home.landing.free.body":
-    "Pas d'essai qui expire. Pas de version pro qui cache les bonnes couches. Pas de carte de credit a la derniere etape. FishList est fait par des pecheurs en Ontario et tout est gratuit.",
+    "Pas d'essai qui expire. Pas de version pro qui cache les bonnes couches. Pas de carte de credit a la derniere etape. FishList est fait par des pecheurs au Canada et tout est gratuit.",
   "home.landing.free.cta": "Ouvrez la carte et voyez par vous-meme",
 
   "home.landing.cta.title": "Les poissons sont deja la.",
@@ -167,17 +167,17 @@ export default {
   "home.landing.cta.secondary": "Creer un compte gratuit",
 
   "home.landing.quote1":
-    "Enfin une appli pensee pour le Canada avec l'ensemencement MNRF et mes photos de prises. La carte ontarienne m'a fait gagner des heures a choisir le lac.",
+    "Enfin une appli pensee pour tout le Canada, avec l'ensemencement et mes photos de prises. La carte m'a fait gagner des heures a choisir le lac.",
   "home.landing.quote1By": "Jordan P.",
-  "home.landing.quote1Role": "Pecheur multi-especes, Ontario",
+  "home.landing.quote1Role": "Pecheur multi-especes, Canada",
   "home.landing.quote2":
-    "Les fils sur les prises sont naturels : mon groupe de la region d'Ottawa publie parce que c'est rapide depuis la carte de l'Ontario.",
+    "Les fils sur les prises sont naturels : mon groupe de la region d'Ottawa publie parce que c'est rapide depuis la carte.",
   "home.landing.quote2By": "Alex R.",
-  "home.landing.quote2Role": "Peche au kayak, est de l'Ontario",
+  "home.landing.quote2Role": "Peche au kayak, est du Canada",
   "home.landing.quote3":
-    "Les reglages de confidentialite sont clairs. Je montre les trophees de la baie Georgienne mais garde mes camps du nord ontarien pour les amis.",
+    "Les reglages de confidentialite sont clairs. Je montre les trophees de la baie Georgienne mais garde mes camps du nord pour les amis.",
   "home.landing.quote3By": "Samira L.",
-  "home.landing.quote3Role": "Campeuse en nature, Ontario",
+  "home.landing.quote3Role": "Campeuse en nature, Canada",
   "home.landing.testimonials.titleLead": "Ne nous croyez pas",
   "home.landing.testimonials.titleAccent": "sur parole.",
 } as const;

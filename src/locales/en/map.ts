@@ -9,13 +9,16 @@ export default {
   "map.layers.stocking": "Stocking",
   "map.layers.stockingBlurb": "Blue pins: fish stocking events for enabled provinces.",
   "map.layers.presence": "Species presence",
-  "map.layers.presenceBlurb": "Green pins: Ontario ARA presence records.",
+  "map.layers.presenceBlurb": "Green pins: species records for enabled provinces.",
   "map.layers.catches": "Posted catches",
   "map.layers.catchesBlurb": "Catch photos and pins from the feed.",
   "map.layers.catchesLogin": "Log in to load pins from the feed.",
+  "map.layers.campsLogin": "Log in to save camp spots.",
+  "map.layers.loginRequired": "You need to log in to use this.",
   "map.layers.bathymetry": "Lake depth contours",
-  "map.layers.bathymetryBlurb":
-    "Ontario LIO bathymetry lines where surveyed; not for navigation.",
+  "map.layers.bathymetryBlurb": "Depth lines where surveyed; not for navigation.",
+  "map.layers.bathymetryOntarioOnly":
+    "Available when Ontario, Manitoba, B.C., or New Brunswick is on.",
   "map.layers.bathymetryZoomNote":
     "Drawn when zoomed to level {{zoom}} or closer. Not every lake has data.",
   "map.layers.legend": "Map legend",
@@ -26,7 +29,7 @@ export default {
   "map.layers.hintEnablePresence":
     "Turn on “Species presence” in Map layers (above the map) to show markers and pick species below.",
   "map.layers.presenceOntarioOnly":
-    "Species presence (ARA) is available when Ontario is enabled.",
+    "Available when a province with species records is on.",
   "map.layer.showOnMap": "Show on the map",
   "map.species.all": "All",
   "map.summary.lakesMatch": "{{count}} lakes match",
@@ -38,11 +41,27 @@ export default {
   "map.sections.speciesPills": "Species",
   "map.provinces.section": "Provinces",
   "map.provinces.info":
-    "Turn on one or more provinces’ stocking data. Ontario: MNRF GeoHub; Yukon: stocked-lakes program; Quebec: MFFP wildlife-reserve stocking-permitted lists.",
+    "Turn on one or more provinces’ stocking data.",
   "map.provinces.hint": "Stocking provinces",
   "map.provinces.ontario": "Ontario",
+  "map.provinces.manitoba": "Manitoba",
+  "map.provinces.saskatchewan": "Saskatchewan",
+  "map.provinces.alberta": "Alberta",
+  "map.provinces.bc": "B.C.",
   "map.provinces.yukon": "Yukon",
   "map.provinces.quebec": "Quebec",
+  "map.provinces.newBrunswick": "New Brunswick",
+  "map.provinces.novaScotia": "Nova Scotia",
+  "map.provinces.pei": "P.E.I.",
+  "map.scope.viewing": "Viewing",
+  "map.scope.everyone": "Everyone",
+  "map.scope.friends": "Friends + Me",
+  "map.scope.mine": "My posts",
+  "map.log.placing": "Click on the map…",
+  "map.log.button": "Log",
+  "map.log.catch": "Log a catch",
+  "map.log.camp": "Log a camp",
+  "map.log.cancel": "Cancel",
   "map.provinces.keepOne": "Keep at least one province on",
   "map.provinces.yukonNote":
     "Yukon pins are stocked lakes from Yukon’s Stocked Lakes Program (not a live GeoHub feed).",
@@ -137,7 +156,7 @@ export default {
     "Provincial stocking, species records, and your trips. Here is a quick guide the first time you open the map.",
   "map.onboarding.stockingTitle": "Blue fish = stocking",
   "map.onboarding.stockingBody":
-    "Blue fish pins show stocking: where fish were planted, species, and recent years. Enable Ontario and/or Yukon under Filters, and turn on “Stocking” in Map layers if you do not see them.",
+    "Blue fish pins show stocking: where fish were planted, species, and recent years. Use the Ontario / Yukon / Quebec toggles and turn on “Stocking” in Map layers if you do not see them.",
   "map.onboarding.presenceTitle": "Green fish = surveyed presence",
   "map.onboarding.presenceBody":
     "Green fish pins are Ontario species-presence records (ARA): fish observed or reported in that waterbody. You need to zoom in to see them; they load for the area on screen. Presence is not the same as stocking. Enable Ontario to use this layer.",

@@ -1,3 +1,6 @@
+import { UNKNOWN_STAGE } from "@/lib/map/map-format";
+import type { StockingProvince } from "@/lib/map/stocking-provinces";
+
 /**
  * Ontario GeoHub - Fish Stocking Data for Recreational Purposes.
  *
@@ -37,15 +40,15 @@ export type StockingRecord = {
   lat: number;
   lng: number;
   /** Source province for multi-province stocking layers. */
-  province: "ON" | "YT" | "QC";
+  province: StockingProvince;
 };
 
 export type WaterbodyGroup = {
   waterbody: string;
   lat: number;
   lng: number;
-  /** Province of this stocking pin (ON GeoHub, YT curated, or QC MFFP lists). */
-  province: "ON" | "YT" | "QC";
+  /** Province of this stocking pin. */
+  province: StockingProvince;
   records: {
     species: string;
     year: number;
@@ -133,7 +136,7 @@ export async function fetchAllStockingRecords(
         objectId: a.ObjectId,
         waterbody: a.Official_Waterbody_Name ?? "Unknown",
         district: a.MNRF_District ?? "Unknown District",
-        developmentalStage: a.Developmental_Stage ?? "Unknown Stage",
+        developmentalStage: a.Developmental_Stage ?? UNKNOWN_STAGE,
         species,
         year: a.Stocking_Year,
         count: a.Number_of_Fish_Stocked ?? 0,

@@ -2,7 +2,7 @@
 
 **Map the water. Log the bite. Share the story.**
 
-[fishlist.ca](https://www.fishlist.ca), an Ontario-first fishing app for logging catches, exploring provincial lake data, and sharing trips with friends.
+[fishlist.ca](https://www.fishlist.ca), a Canada-wide fishing app for logging catches, exploring provincial lake data, and sharing trips with friends.
 
 Built by an Ottawa angler who got tired of juggling maps, stocking PDFs, photos, and notes across a dozen tabs. FishList brings the useful parts into one place.
 
@@ -12,7 +12,7 @@ Built by an Ottawa angler who got tired of juggling maps, stocking PDFs, photos,
 
 FishList is a full-stack fishing log and social app:
 
-- **Explore** Ontario waters on an interactive map with MNRF stocking data, species presence records, bathymetry, and community catch pins.
+- **Explore** Canadian waters on an interactive map with provincial stocking data, species presence records, bathymetry, and community catch pins.
 - **Log** catches and camp spots with photos, species, gear, and notes, straight from the map.
 - **Share** a community feed with likes, threaded comments, and friend filters.
 - **Plan** with fishing forecasts, solunar timing, and lake-level insights.
@@ -26,7 +26,7 @@ Guests can browse the map and landing page. Create a free account to post, comme
 ### Map & data
 
 - Interactive Leaflet map with satellite or street basemap
-- **MNRF stocking** layer: filter by species, district, stage, and volume
+- **Stocking** layer: filter by province, species, district/region, stage, and volume
 - **Species presence (ARA)**: provincial occurrence records
 - **Lake search** with geocoding and deep links to a lake pin
 - **Bathymetry** contours (Ontario LIO, where surveyed)
@@ -70,7 +70,7 @@ Guests can browse the map and landing page. Create a free account to post, comme
 |-------|--------|
 | Framework | [Next.js 16](https://nextjs.org/) (App Router) |
 | UI | React 19, TypeScript, Tailwind CSS 4 |
-| Maps | Leaflet, Esri Leaflet, marker clustering, Ontario GeoHub |
+| Maps | Leaflet, Esri Leaflet, marker clustering, provincial stocking data |
 | i18n | Custom locale dictionaries (`en` / `fr`) |
 | Analytics | Vercel Analytics & Speed Insights |
 | Hosting | [Vercel](https://vercel.com/) (frontend) |
@@ -201,9 +201,9 @@ For email verification in local dev, confirmation links are logged to the backen
 
 ## Data & attribution
 
-- Fish stocking map data: [Ontario GeoHub](https://geohub.lrc.gov.on.ca/) (Province of Ontario)
-- Species presence: provincial ARA records via GeoHub
-- Bathymetry: Ontario LIO (not for navigation)
+- Fish stocking map data: [Ontario GeoHub](https://geohub.lrc.gov.on.ca/), Yukon stocked-lakes program, Quebec MFFP wildlife-reserve lists
+- Species presence: Ontario ARA records via GeoHub (when Ontario is enabled)
+- Bathymetry: Ontario LIO (not for navigation; when Ontario is enabled)
 
 ---
 

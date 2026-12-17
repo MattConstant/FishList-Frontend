@@ -116,7 +116,7 @@ export default {
   "forecast.mapAiSignInSuffix": "to get AI tips.",
   "forecast.mapAiTipsButton": "Fishing tips (AI)",
   "forecast.mapAiDisclaimer":
-    "Tips are general ideas only. Always check Ontario regulations, limits, and access before fishing.",
+    "Tips are general ideas only. Always check provincial regulations, limits, and access before fishing.",
   "forecast.areaNameLoading": "Finding place name…",
   "forecast.openInGoogleMaps": "Open in Google Maps",
   "forecast.mapLinkAria": "View this location in Google Maps (opens in a new tab)",

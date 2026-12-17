@@ -16,8 +16,15 @@ type Props = {
 
 const LABEL_KEY: Record<StockingProvince, string> = {
   ON: "map.provinces.ontario",
+  MB: "map.provinces.manitoba",
+  SK: "map.provinces.saskatchewan",
+  AB: "map.provinces.alberta",
+  BC: "map.provinces.bc",
   YT: "map.provinces.yukon",
   QC: "map.provinces.quebec",
+  NB: "map.provinces.newBrunswick",
+  NS: "map.provinces.novaScotia",
+  PE: "map.provinces.pei",
 };
 
 /** Compact province toggles for the map toolbar (next to viewing scope). */
@@ -28,11 +35,11 @@ export function MapProvinceFiltersSection({
 }: Props) {
   return (
     <div
-      className="map-page__segment-wrap"
+      className="map-page__provinces"
       role="group"
       aria-label={t("map.provinces.hint")}
     >
-        {STOCKING_PROVINCES.map((code) => {
+      {STOCKING_PROVINCES.map((code) => {
         const on = enabledProvinces.has(code);
         return (
           <button

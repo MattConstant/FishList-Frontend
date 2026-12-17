@@ -1,5 +1,5 @@
 /**
- * Multi-province stocking loader: Ontario GeoHub + curated Yukon + Quebec MFFP lists.
+ * Loads stocking for the provinces that are turned on and merges the pins.
  */
 
 import {
@@ -8,8 +8,14 @@ import {
   type StockingRecord,
   type WaterbodyGroup,
 } from "@/lib/map/geohub";
-import type { StockingProvince } from "@/lib/map/stocking-provinces";
+import { fetchAlbertaStockingRecords } from "@/lib/map/alberta-stocking";
+import { fetchBritishColumbiaStockingRecords } from "@/lib/map/bc-stocking";
+import { fetchManitobaStockingRecords } from "@/lib/map/manitoba-stocking";
+import { fetchNewBrunswickStockingRecords } from "@/lib/map/new-brunswick-stocking";
+import { fetchNovaScotiaStockingRecords } from "@/lib/map/nova-scotia-stocking";
 import { getQuebecStockingRecords } from "@/lib/map/quebec-stocking";
+import { fetchSaskatchewanStockingRecords } from "@/lib/map/saskatchewan-stocking";
+import type { StockingProvince } from "@/lib/map/stocking-provinces";
 import { getYukonStockingRecords } from "@/lib/map/yukon-stocking";
 
 export type StockingLoadResult = {
@@ -17,10 +23,23 @@ export type StockingLoadResult = {
   groups: WaterbodyGroup[];
 };
 
-/**
- * Loads stocking for the enabled provinces and merges into one record list.
- * Ontario hits ArcGIS; Yukon/Quebec are static. Progress counts Ontario rows only.
- */
+type Loader = (
+  years: number,
+  onProgress?: (loaded: number) => void,
+) => Promise<StockingRecord[]>;
+
+const LOADERS: [StockingProvince, Loader][] = [
+  ["ON", fetchAllStockingRecords],
+  ["MB", fetchManitobaStockingRecords],
+  ["SK", fetchSaskatchewanStockingRecords],
+  ["AB", fetchAlbertaStockingRecords],
+  ["BC", fetchBritishColumbiaStockingRecords],
+  ["YT", async () => getYukonStockingRecords()],
+  ["QC", async () => getQuebecStockingRecords()],
+  ["NB", fetchNewBrunswickStockingRecords],
+  ["NS", fetchNovaScotiaStockingRecords],
+];
+
 export async function fetchStockingForProvinces(
   provinces: Iterable<StockingProvince>,
   years = 5,
@@ -29,17 +48,9 @@ export async function fetchStockingForProvinces(
   const enabled = new Set(provinces);
   const parts: StockingRecord[] = [];
 
-  if (enabled.has("ON")) {
-    const ontario = await fetchAllStockingRecords(years, onProgress);
-    parts.push(...ontario);
-  }
-
-  if (enabled.has("YT")) {
-    parts.push(...getYukonStockingRecords());
-  }
-
-  if (enabled.has("QC")) {
-    parts.push(...getQuebecStockingRecords());
+  for (const [code, load] of LOADERS) {
+    if (!enabled.has(code)) continue;
+    parts.push(...(await load(years, onProgress)));
   }
 
   return {

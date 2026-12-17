@@ -48,27 +48,27 @@ export function MapPageToolbar({
     <div className="map-page__toolbar map-page__chrome">
       <div className="map-page__toolbar-actions sm:ml-auto">
         {userPresent ? (
-          <div className="map-page__segment-wrap" role="group" aria-label="Viewing">
+          <div className="map-page__segment-wrap" role="group" aria-label={t("map.scope.viewing")}>
             <button
               type="button"
               onClick={() => setCatchScope("all")}
               className={segmentBtnClass(catchScope === "all")}
             >
-              Everyone
+              {t("map.scope.everyone")}
             </button>
             <button
               type="button"
               onClick={() => setCatchScope("friends")}
               className={segmentBtnClass(catchScope === "friends")}
             >
-              Friends + Me
+              {t("map.scope.friends")}
             </button>
             <button
               type="button"
               onClick={() => setCatchScope("mine")}
               className={segmentBtnClass(catchScope === "mine")}
             >
-              My posts
+              {t("map.scope.mine")}
             </button>
           </div>
         ) : null}
@@ -100,39 +100,39 @@ export function MapPageToolbar({
                       clipRule="evenodd"
                     />
                   </svg>
-                  Click on the map…
+                  {t("map.log.placing")}
                 </>
               ) : (
                 <>
                   <svg viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4">
                     <path d="M10.75 4.75a.75.75 0 00-1.5 0v4.5h-4.5a.75.75 0 000 1.5h4.5v4.5a.75.75 0 001.5 0v-4.5h4.5a.75.75 0 000-1.5h-4.5v-4.5z" />
                   </svg>
-                  Log
+                  {t("map.log.button")}
                 </>
               )}
             </button>
 
             {logMenuOpen && !placing ? (
-              <div className="absolute right-0 z-[2000] mt-2 w-44 overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-lg dark:border-zinc-700 dark:bg-zinc-900">
+              <div className="map-page__log-menu">
                 <button
                   type="button"
-                  className="flex w-full items-center gap-2 px-3 py-2 text-sm text-zinc-800 hover:bg-zinc-50 dark:text-zinc-100 dark:hover:bg-zinc-800"
+                  className="map-page__log-menu-item"
                   onClick={() => {
                     setLogMenuOpen(false);
                     onLogCatch();
                   }}
                 >
-                  <span aria-hidden>🐟</span> Log a catch
+                  <span aria-hidden>🐟</span> {t("map.log.catch")}
                 </button>
                 <button
                   type="button"
-                  className="flex w-full items-center gap-2 px-3 py-2 text-sm text-zinc-800 hover:bg-zinc-50 dark:text-zinc-100 dark:hover:bg-zinc-800"
+                  className="map-page__log-menu-item"
                   onClick={() => {
                     setLogMenuOpen(false);
                     onLogCamp();
                   }}
                 >
-                  <span aria-hidden>🏕️</span> Log a camp
+                  <span aria-hidden>🏕️</span> {t("map.log.camp")}
                 </button>
               </div>
             ) : null}
@@ -140,7 +140,7 @@ export function MapPageToolbar({
         )}
         {placing && (
           <button type="button" onClick={onCancelPlacing} className="map-page__cancel-btn">
-            Cancel
+            {t("map.log.cancel")}
           </button>
         )}
         {mapSheetExists && !placing && (

@@ -313,10 +313,29 @@ export default function MapPage() {
   }, [enabledProvinces]);
 
   const ontarioEnabled = enabledProvinces.has("ON");
+  const manitobaEnabled = enabledProvinces.has("MB");
+  const saskatchewanEnabled = enabledProvinces.has("SK");
+  const albertaEnabled = enabledProvinces.has("AB");
+  const bcEnabled = enabledProvinces.has("BC");
   const yukonEnabled = enabledProvinces.has("YT");
   const quebecEnabled = enabledProvinces.has("QC");
-  const effectiveShowAra = showAra && ontarioEnabled;
-  const effectiveShowBathymetry = showBathymetry && ontarioEnabled;
+  const newBrunswickEnabled = enabledProvinces.has("NB");
+  const novaScotiaEnabled = enabledProvinces.has("NS");
+  const peiEnabled = enabledProvinces.has("PE");
+  const presenceEnabled =
+    ontarioEnabled ||
+    quebecEnabled ||
+    manitobaEnabled ||
+    saskatchewanEnabled ||
+    albertaEnabled ||
+    bcEnabled ||
+    newBrunswickEnabled ||
+    novaScotiaEnabled ||
+    peiEnabled;
+  const bathymetryAvailable =
+    ontarioEnabled || manitobaEnabled || bcEnabled || newBrunswickEnabled;
+  const effectiveShowAra = showAra && presenceEnabled;
+  const effectiveShowBathymetry = showBathymetry && bathymetryAvailable;
 
   const toggleProvince = useCallback((province: StockingProvince) => {
     setEnabledProvinces((prev) => {
@@ -392,13 +411,13 @@ export default function MapPage() {
   }, [enabledProvinces]);
 
   useEffect(() => {
-    if (!ontarioEnabled) {
+    if (!presenceEnabled) {
       araFetchGen.current += 1;
       setAraPoints([]);
       setAraTooWide(false);
       setAraLoading(false);
     }
-  }, [ontarioEnabled]);
+  }, [presenceEnabled]);
 
   useEffect(() => {
     if (!user) {
@@ -565,7 +584,8 @@ export default function MapPage() {
     const allSpeciesSelected = activeSpecies.size === species.length;
 
     return groups.filter((g) => {
-      const curated = g.province !== "ON";
+      const curated =
+        g.province === "YT" || g.province === "QC" || g.province === "BC";
       if (!curated && g.totalFish != null && g.totalFish < minTotalFish) return false;
       if (!curated && g.speciesSet.size < minSpeciesCount) return false;
       if (selectedDistrict !== "all" && !g.districtSet.has(selectedDistrict)) {
@@ -618,7 +638,10 @@ export default function MapPage() {
       const gen = ++araFetchGen.current;
       setAraLoading(true);
       setAraTooWide(false);
-      fetchAraInBounds(v, { species: speciesList })
+      fetchAraInBounds(v, {
+        species: speciesList,
+        provinces: enabledProvinces,
+      })
         .then((r) => {
           if (gen !== araFetchGen.current) return;
           setAraPoints(r.features);
@@ -632,7 +655,11 @@ export default function MapPage() {
           if (gen === araFetchGen.current) setAraLoading(false);
         });
     },
-    [effectiveShowAra, presenceSpecies],
+    [
+      effectiveShowAra,
+      presenceSpecies,
+      enabledProvinces,
+    ],
   );
 
   useEffect(() => {
@@ -1196,7 +1223,7 @@ export default function MapPage() {
             setSelectedDistrict={handleDistrictChange}
             districts={districts}
           />
-          {ontarioEnabled ? (
+          {presenceEnabled ? (
             <MapAraFiltersSection
               t={t}
               showAra={effectiveShowAra}
@@ -1274,6 +1301,10 @@ export default function MapPage() {
           satelliteImagery={satelliteImagery}
           searchPin={lakeSearchPin}
           bathymetryEnabled={effectiveShowBathymetry}
+          bathymetryOntario={showBathymetry && ontarioEnabled}
+          bathymetryManitoba={showBathymetry && manitobaEnabled}
+          bathymetryBc={showBathymetry && bcEnabled}
+          bathymetryNewBrunswick={showBathymetry && newBrunswickEnabled}
           favoriteSpots={favoriteSpots}
           onFavoriteSpotClick={handleFavoriteSpotClick}
           campSpots={campSpots}
@@ -1302,6 +1333,8 @@ export default function MapPage() {
           showAra={showAra}
           setShowAra={setShowAra}
           ontarioEnabled={ontarioEnabled}
+          presenceEnabled={presenceEnabled}
+          bathymetryAvailable={bathymetryAvailable}
           showCatches={showCatches}
           setShowCatches={setShowCatches}
           showCamps={showCamps}

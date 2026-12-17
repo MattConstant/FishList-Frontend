@@ -307,7 +307,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ lat: hit.lat, lng: hit.lng, cached: true });
   }
 
-  const q = `${qRaw}, Ontario, Canada`;
+  const q = `${qRaw}, Canada`;
   const padTight = 0.4;
   const viewboxTight = [
     hintLng - padTight,
