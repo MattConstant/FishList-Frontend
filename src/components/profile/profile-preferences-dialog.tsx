@@ -59,10 +59,10 @@ function serializePrefs(d: PreferencesDraft): string {
   return JSON.stringify({
     theme: d.theme,
     locale: d.locale,
-    favorites: [...d.favorites].sort(),
+    favorites: [...d.favorites].sort((a, b) => a.localeCompare(b)),
     autoFilter: d.autoFilter,
-    araMap: [...d.araMapKeys].sort(),
-    araTarget: [...d.araTargetKeys].sort(),
+    araMap: [...d.araMapKeys].sort((a, b) => a.localeCompare(b)),
+    araTarget: [...d.araTargetKeys].sort((a, b) => a.localeCompare(b)),
   });
 }
 

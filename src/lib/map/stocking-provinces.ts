@@ -128,7 +128,7 @@ export function parseStoredProvinces(raw: string | null): Set<StockingProvince> 
 }
 
 export function serializeProvinces(provinces: Iterable<StockingProvince>): string {
-  return JSON.stringify([...provinces].sort());
+  return JSON.stringify([...provinces].sort((a, b) => a.localeCompare(b)));
 }
 
 /** Fit frame for one province, or the union of bounds when several are on. */
